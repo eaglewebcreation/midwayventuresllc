@@ -1,7 +1,7 @@
 {
   "_note": "Owner facts for the Midway Ventures LLC site. Edit here, then run python3 tools/build_site.py. Shop size, price and status were read from the CCStorage rental page on 2026-11-21.",
-  "siteUrl": "https://midwayventures.eaglewebcreation.com",
-  "prodHost": null,
+  "siteUrl": "https://midwayventuresllc.com",
+  "prodHost": "midwayventuresllc.com",
   "name": "Midway Ventures LLC",
   "shortName": "Midway Ventures",
   "contactName": "Pete Baxendale",

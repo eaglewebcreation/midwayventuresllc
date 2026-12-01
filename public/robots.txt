@@ -1,3 +1,4 @@
-# Preview copy. Not for search engines.
 User-agent: *
-Disallow:
+Allow: /
+
+Sitemap: https://midwayventuresllc.com/sitemap.xml

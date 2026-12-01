@@ -13,9 +13,8 @@ RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
 
-# No real domain yet, so every host gets noindex. When the domain goes live, change this to
-#   RewriteCond %{HTTP_HOST} !^thedomain\.com$ [NC]
-#   RewriteRule ^ - [E=NOINDEX_HOST:1]
+# Every host except the real domain gets noindex (the preview subdomain stays out of Google)
+RewriteCond %{HTTP_HOST} !^midwayventuresllc\.com$ [NC]
 RewriteRule ^ - [E=NOINDEX_HOST:1]
 
 # Add the trailing slash to folder pages (/faq -> /faq/)

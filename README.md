@@ -5,6 +5,8 @@ Built by Eagle Web Creation. Plain HTML/CSS/JS, deployed to Hostinger from Git.
 
 ## Branches
 - `main`: source plus the production build in `public/`.
+- `live`: only the production build (a copy of `main`'s `public/`), deployed by Hostinger to
+  https://midwayventuresllc.com (live since Dec 1, 2026).
 - `preview`: only the noindexed preview build, deployed to https://midwayventures.eaglewebcreation.com
 
 ## Edit and rebuild
@@ -20,6 +22,7 @@ Built by Eagle Web Creation. Plain HTML/CSS/JS, deployed to Hostinger from Git.
 shop flips between Rent Now and Join Waiting List it updates `site-config.json`, rebuilds and pushes both
 branches. If the page can't be read, nothing changes.
 
-## Going live
-Set `prodHost` in `site-config.json` to the real domain, change the noindex rule in `public/.htaccess` to
-match it, rebuild, and point Hostinger at `main`'s `public/` build. Nothing goes live until Talon approves.
+## Publishing
+1. `python3 tools/build_site.py` and `python3 tools/verify.py` on `main`, commit and push.
+2. Copy `public/` to the root of the `live` branch and push; Hostinger auto-deploys it.
+3. `public/.htaccess` sends noindex to every host except midwayventuresllc.com.
