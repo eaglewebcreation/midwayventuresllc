@@ -347,19 +347,18 @@ def breadcrumbs_html(trail):
 
 
 def hero_photo(name="building"):
-    """Owner's photo as the page-hero background (decorative: the same photo, with alt text, is in the Photos section)."""
+    """Owner's photo as a clear banner above the page title (decorative: the same photo, with alt text, is in the Photos section)."""
     ws = (768, 1152, 1600)
     webp = ", ".join(f"/assets/img/{name}-{w}.webp {w}w" for w in ws)
     jpg = ", ".join(f"/assets/img/{name}-{w}.jpg {w}w" for w in ws)
-    return (f'<picture class="page-hero-bg"><source type="image/webp" srcset="{webp}" sizes="100vw">'
+    return (f'<picture><source type="image/webp" srcset="{webp}" sizes="100vw">'
             f'<img src="/assets/img/{name}-1152.jpg" srcset="{jpg}" sizes="100vw" width="1600" height="951" '
             f'alt="" fetchpriority="high" decoding="async"></picture>')
 
 
 def page_hero(kicker, h1, intro, trail, mark="", photo=None):
-    cls = "page-hero has-photo" if photo else "page-hero"
-    bg = hero_photo(photo) if photo else ""
-    return f'''<section class="{cls}" data-mark="{mark}">{bg}
+    banner = f'<div class="hero-banner">{hero_photo(photo)}</div>\n' if photo else ""
+    return f'''{banner}<section class="page-hero" data-mark="{mark}">
   <div class="wrap">
     {breadcrumbs_html(trail)}
     <span class="kicker">{kicker}</span>
