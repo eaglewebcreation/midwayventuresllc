@@ -695,6 +695,7 @@ def build_home():
       {inside_list()}
     </div>
     <div class="photo-pair">
+      {wide_photo("(max-width: 820px) 92vw, 560px")}
       {shop_photo("(max-width: 560px) 92vw, (max-width: 900px) 45vw, 380px", caption="The private office and bathroom inside the shop", name="office-bath", alt=OFFICE_ALT)}
       {shop_photo("(max-width: 560px) 92vw, (max-width: 900px) 45vw, 300px")}
     </div>

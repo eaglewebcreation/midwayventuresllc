@@ -376,6 +376,7 @@ strong{color:var(--ink)}
 .wide-photo{margin-bottom:22px}
 .find-photo{margin-top:32px}
 .find-photo .wide-photo{margin-bottom:0}
+.photo-pair .wide-photo{grid-column:1/-1;margin-bottom:0}
 .shop-photo figcaption{margin-top:8px;font-size:.9rem;color:var(--muted)}
 .photo-feature{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
 .photo-feature .photo-slot{aspect-ratio:3/4}
