@@ -346,8 +346,20 @@ def breadcrumbs_html(trail):
     return f'<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>{"".join(lis)}</ol></nav>'
 
 
-def page_hero(kicker, h1, intro, trail, mark=""):
-    return f'''<section class="page-hero" data-mark="{mark}">
+def hero_photo(name="building"):
+    """Owner's photo as the page-hero background (decorative: the same photo, with alt text, is in the Photos section)."""
+    ws = (768, 1152, 1600)
+    webp = ", ".join(f"/assets/img/{name}-{w}.webp {w}w" for w in ws)
+    jpg = ", ".join(f"/assets/img/{name}-{w}.jpg {w}w" for w in ws)
+    return (f'<picture class="page-hero-bg"><source type="image/webp" srcset="{webp}" sizes="100vw">'
+            f'<img src="/assets/img/{name}-1152.jpg" srcset="{jpg}" sizes="100vw" width="1600" height="951" '
+            f'alt="" fetchpriority="high" decoding="async"></picture>')
+
+
+def page_hero(kicker, h1, intro, trail, mark="", photo=None):
+    cls = "page-hero has-photo" if photo else "page-hero"
+    bg = hero_photo(photo) if photo else ""
+    return f'''<section class="{cls}" data-mark="{mark}">{bg}
   <div class="wrap">
     {breadcrumbs_html(trail)}
     <span class="kicker">{kicker}</span>
@@ -760,7 +772,7 @@ def build_shop():
         ("Address", ADDR_LINE),
     ]
     table = "".join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in rows)
-    body = f'''{page_hero("The shop", f"A heated {S['w']}&nbsp;&times;&nbsp;{S['d']} shop with a bathroom and office", f"Everything we know about the shop at {C['street']}: size, features, price and how to rent it.", trail, mark=f"{S['w']}&times;{S['d']}")}
+    body = f'''{page_hero("The shop", f"A heated {S['w']}&nbsp;&times;&nbsp;{S['d']} shop with a bathroom and office", f"Everything we know about the shop at {C['street']}: size, features, price and how to rent it.", trail, mark=f"{S['w']}&times;{S['d']}", photo="building")}
 <section class="section" aria-labelledby="draw-h">
   <div class="wrap split">
     <div>
