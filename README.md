@@ -7,7 +7,8 @@ Built by Eagle Web Creation. Plain HTML/CSS/JS, deployed to Hostinger from Git.
 - `main`: source plus the production build in `public/`.
 - `live`: only the production build (a copy of `main`'s `public/`), deployed by Hostinger to
   https://midwayventuresllc.com (live since Dec 1, 2026).
-- `preview`: only the noindexed preview build, deployed to https://midwayventures.eaglewebcreation.com
+- `preview`: only the noindexed preview build. Its test address (midwayventures.eaglewebcreation.com) was
+  deleted on Dec 1, 2026, so this branch isn't deployed anywhere now.
 
 ## Edit and rebuild
 1. Owner facts live in `site-config.json`. Anything still `null` under `CONFIRM` shows on the site as
