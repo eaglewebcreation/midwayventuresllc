@@ -70,6 +70,20 @@ def icons(icon):
 PHOTO_WIDTHS = (480, 768, 1152)
 
 
+WIDE_WIDTHS = (768, 1152, 1600)
+
+
+def wide_photo(name="building"):
+    """Landscape owner photo (keeps its own shape), WebP plus a JPG fallback."""
+    src = Image.open(SRC / f"{name}.jpg").convert("RGB")
+    for w in WIDE_WIDTHS:
+        h = round(w * src.height / src.width)
+        r = src.resize((w, h), Image.LANCZOS)
+        r.save(OUT / f"{name}-{w}.webp", "WEBP", quality=78, method=6)
+        r.save(OUT / f"{name}-{w}.jpg", "JPEG", quality=80, optimize=True, progressive=True)
+    return src
+
+
 def shop_photo(name="shop-front"):
     """An owner's photo (shop-front: door open; office-bath: inside, office and bathroom block).
     3:4, never cropped or edited; WebP plus JPG fallback per width."""
@@ -113,5 +127,5 @@ if __name__ == "__main__":
     icons(icon)
     share_image(shop_photo())
     shop_photo("office-bath")
-    shop_photo("floor-drain")
+    shop_photo("floor-drain"); wide_photo("building")
     print("images built")

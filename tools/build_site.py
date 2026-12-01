@@ -555,6 +555,20 @@ def shop_photo(sizes, caption="The shop with its overhead door open", name="shop
             f'alt="{alt}" loading="lazy" decoding="async"></picture><figcaption>{caption}</figcaption></figure>')
 
 
+BUILDING_ALT = ("The Midway Ventures shop building at 1781 US Highway 310: a long red metal building "
+                "with brown wainscot, white overhead doors and a gravel lot out front")
+
+
+def wide_photo(sizes, caption="The building at 1781 US Highway 310", name="building", alt=BUILDING_ALT):
+    """Owner's landscape photo at its own shape (1600x951), lazy loaded, WebP with a JPG fallback."""
+    ws = (768, 1152, 1600)
+    webp = ", ".join(f"/assets/img/{name}-{w}.webp {w}w" for w in ws)
+    jpg = ", ".join(f"/assets/img/{name}-{w}.jpg {w}w" for w in ws)
+    return (f'<figure class="shop-photo wide-photo"><picture><source type="image/webp" srcset="{webp}" sizes="{sizes}">'
+            f'<img src="/assets/img/{name}-1152.jpg" srcset="{jpg}" sizes="{sizes}" width="1600" height="951" '
+            f'alt="{alt}" loading="lazy" decoding="async"></picture><figcaption>{caption}</figcaption></figure>')
+
+
 def photo_slot(what):
     return (f'<figure class="photo-slot"><!-- TODO: owner photo: {what} --><div>{ICON["camera"]}'
             f'<strong>[waiting on photos]</strong>{what}</div></figure>')
@@ -713,6 +727,7 @@ def build_home():
     </div>
     {map_embed()}
   </div>
+  <div class="wrap find-photo">{wide_photo("(max-width: 1240px) 92vw, 1180px")}</div>
 </section>
 {cta_band("Ready for a shop of your own?", f"Heated, {S['h']}-foot ceilings, a private bathroom and office, ${S['rent']} a month in base rent.")}'''
     page("/", "Heated Shop for Rent | Midway Ventures LLC, Lovell WY",
@@ -772,6 +787,7 @@ def build_shop():
 <section class="section" aria-labelledby="photos-h">
   <div class="wrap">
     <div class="section-head"><h2 id="photos-h">Photos</h2></div>
+    {wide_photo("(max-width: 1240px) 92vw, 1180px")}
     <div class="photo-feature">{shop_photo("(max-width: 640px) 92vw, (max-width: 900px) 45vw, 380px")}{shop_photo("(max-width: 640px) 92vw, (max-width: 900px) 45vw, 380px", caption="The private office and bathroom inside the shop", name="office-bath", alt=OFFICE_ALT)}{shop_photo("(max-width: 640px) 92vw, (max-width: 900px) 45vw, 380px", caption="The floor drain in the concrete floor", name="floor-drain", alt=DRAIN_ALT)}</div>
   </div>
 </section>
