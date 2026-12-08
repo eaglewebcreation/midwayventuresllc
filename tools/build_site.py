@@ -580,6 +580,27 @@ def wide_photo(sizes, caption="The building at 1781 US Highway 310", name="build
             f'alt="{alt}" loading="lazy" decoding="async"></picture><figcaption>{caption}</figcaption></figure>')
 
 
+VIDEO = {"src": "/assets/video/shop-tour.mp4", "poster": "/assets/video/shop-tour-poster.jpg",
+         "w": 640, "h": 360, "duration": "PT25S", "uploaded": "2026-12-08",
+         "name": "Walk-through of the heated shop at Midway Ventures",
+         "desc": "A short walk-through video inside the heated 36 by 45 foot shop, from the open concrete floor to the private office and bathroom."}
+
+
+def shop_video(caption="A walk-through of the inside of the shop"):
+    """Owner's walk-through video (no sound), hosted on this site. Nothing loads until it is played."""
+    return (f'<figure class="shop-photo shop-video"><video controls playsinline muted preload="none" '
+            f'poster="{VIDEO["poster"]}" width="{VIDEO["w"]}" height="{VIDEO["h"]}" aria-label="{VIDEO["name"]}">'
+            f'<source src="{VIDEO["src"]}" type="video/mp4">'
+            f'<a href="{VIDEO["src"]}">Watch the walk-through video</a></video><figcaption>{caption}</figcaption></figure>')
+
+
+def video_schema(url):
+    return {"@context": "https://schema.org", "@type": "VideoObject", "@id": url + "#video",
+            "name": VIDEO["name"], "description": VIDEO["desc"], "thumbnailUrl": SITE + VIDEO["poster"],
+            "contentUrl": SITE + VIDEO["src"], "uploadDate": VIDEO["uploaded"], "duration": VIDEO["duration"],
+            "width": VIDEO["w"], "height": VIDEO["h"], "encodingFormat": "video/mp4"}
+
+
 def photo_slot(what):
     return (f'<figure class="photo-slot"><!-- TODO: owner photo: {what} --><div>{ICON["camera"]}'
             f'<strong>[waiting on photos]</strong>{what}</div></figure>')
@@ -800,6 +821,7 @@ def build_shop():
   <div class="wrap">
     <div class="section-head"><h2 id="photos-h">Photos</h2></div>
     {wide_photo("(max-width: 1240px) 92vw, 1180px")}
+    {shop_video()}
     <div class="photo-feature">{shop_photo("(max-width: 640px) 92vw, (max-width: 900px) 45vw, 380px")}{shop_photo("(max-width: 640px) 92vw, (max-width: 900px) 45vw, 380px", caption="The private office and bathroom inside the shop", name="office-bath", alt=OFFICE_ALT)}{shop_photo("(max-width: 640px) 92vw, (max-width: 900px) 45vw, 380px", caption="The floor drain in the concrete floor", name="floor-drain", alt=DRAIN_ALT)}</div>
   </div>
 </section>
@@ -824,7 +846,7 @@ def build_shop():
 {cta_band("Want to see it in person?", "Call to ask about a walk-through, or rent it online now.")}'''
     page("/the-shop/", "Heated 36x45 Shop: Size, Price & Details | Midway Ventures",
          f'Heated 36x45 shop, about {SQFT:,} sq ft inside, 16-ft ceilings, private bathroom and office on US-310 near Lovell, WY. ${S["rent"]}/month base rent.',
-         body, current="/the-shop/", schema=[faq_schema(SHOP_FAQ, SITE + "/the-shop/"), breadcrumb_schema(trail)])
+         body, current="/the-shop/", schema=[faq_schema(SHOP_FAQ, SITE + "/the-shop/"), breadcrumb_schema(trail), video_schema(SITE + "/the-shop/")])
 
 
 def build_contact():

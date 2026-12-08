@@ -374,6 +374,8 @@ strong{color:var(--ink)}
 .shop-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:var(--paper-2)}
 .wide-photo img{aspect-ratio:1600/951}
 .wide-photo{margin-bottom:22px}
+.shop-video{margin-bottom:22px}
+.shop-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--paper-2)}
 .find-photo{margin-top:32px}
 .find-photo .wide-photo{margin-bottom:0}
 .photo-pair .wide-photo{grid-column:1/-1;margin-bottom:0}
